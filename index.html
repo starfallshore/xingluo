@@ -847,6 +847,15 @@
   var zoneLinks = document.querySelectorAll(".zone-links a, .zone-foot a");
   for (var zl = 0; zl < zoneLinks.length; zl++) bindPaneLink(zoneLinks[zl]);
 
+  /* 「分区」导航只滚到面板，同时点亮自己 */
+  for (var sn = 0; sn < navLinks.length; sn++) {
+    if (navLinks[sn].getAttribute("href") === "#servers") {
+      navLinks[sn].addEventListener("click", function () {
+        for (var q = 0; q < navLinks.length; q++) navLinks[q].classList.toggle("active", navLinks[q] === this);
+      });
+    }
+  }
+
   /* 回到顶部 */
   var toTopBtn = document.getElementById("toTop");
   function toTopScroll() {
