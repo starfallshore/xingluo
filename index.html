@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>桃花坞 · 星落临皋 | 服务器主页</title>
+<meta name="description" content="桃花坞 · 星落临皋 —— 生电、建筑、农业三个方向的原版生存小镇。" />
+<meta property="og:title" content="桃花坞 · 星落临皋" />
+<meta property="og:description" content="一个靠红石、方块和分工活下来的小镇。生电 / 建筑 / 农业，登记后进服。" />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0b1013" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f8f4e'/%3E%3Cpath d='M16 7l8 4.5v9L16 25l-8-4.5v-9z' fill='none' stroke='%23dff5e6' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" />
+<style>
+  :root {
+    --bg: #0b1013;
+    --bg2: #10181c;
+    --panel: #131e23;
+    --line: #1e2f36;
+    --text: #dbe7e2;
+    --dim: #7d948c;
+    --green: #4fbe72;
+    --green-d: #2f8f4e;
+    --gold: #d9b465;
+    --red: #d97a5f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(1200px 600px at 20% -10%, #14261d 0%, transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== 顶部导航 ===== */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(10px);
+    background: rgba(11, 16, 19, .82);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    max-width: 1080px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; gap: 22px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .5px; }
+  .brand .cube {
+    width: 22px; height: 22px; border-radius: 4px;
+    background: linear-gradient(140deg, #6fd08c, #2f8f4e 55%, #1d5c33);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);
+  }
+  .nav-links { display: flex; gap: 18px; margin-left: auto; font-size: 14px; color: var(--dim); }
+  .nav-links a:hover { color: var(--green); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== 首屏 ===== */
+  .hero { padding: 84px 0 56px; position: relative; overflow: hidden; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(79,190,114,.045) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(79,190,114,.045) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 72%);
+    pointer-events: none;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--green);
+    border: 1px solid rgba(79,190,114,.35); border-radius: 999px;
+    padding: 5px 13px; background: rgba(79,190,114,.07);
+  }
+  .kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: block; }
+  h1 {
+    font-family: "Noto Serif SC", serif;
+    font-size: clamp(38px, 7vw, 68px);
+    line-height: 1.18; letter-spacing: 2px; margin: 20px 0 6px;
+  }
+  h1 span { color: var(--green); }
+  .sub { color: var(--dim); font-size: 17px; max-width: 620px; }
+  .ipbar {
+    margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  }
+  .ip {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 16px; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 15px; color: #cfe8d8;
+  }
+  .ip b { color: var(--gold); font-weight: 500; font-size: 12px; letter-spacing: 1px; font-family: "Noto Sans SC", sans-serif; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; cursor: pointer; font: inherit; font-size: 15px;
+    padding: 12px 22px; border-radius: 12px;
+    background: var(--green-d); color: #fff; font-weight: 500;
+    transition: .18s;
+  }
+  .btn:hover { background: #37a35b; }
+  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--green); color: var(--green); }
+  .tags { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    font-size: 13px; color: var(--dim);
+    border: 1px solid var(--line); border-radius: 8px; padding: 5px 11px;
+  }
+
+  /* ===== 通用区块 ===== */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 30px; }
+  .sec-num {
+    font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+    color: var(--green); letter-spacing: 2px;
+  }
+  h2 {
+    font-family: "Noto Serif SC", serif;
+    font-size: clamp(24px, 3.4vw, 32px); letter-spacing: 1px; margin-top: 6px;
+  }
+  .sec-desc { color: var(--dim); font-size: 15px; margin-top: 8px; }
+
+  .grid { display: grid; gap: 16px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 820px) { .g3, .g2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 22px;
+  }
+  .card h3 { font-size: 17px; margin-bottom: 8px; display: flex; align-items: center; gap: 9px; }
+  .card p { color: var(--dim); font-size: 14.5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* 步骤 */
+  .step-n {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 26px; color: rgba(79,190,114,.5); line-height: 1;
+    margin-bottom: 12px; display: block;
+  }
+
+  /* 领域卡 */
+  .field { border-left: 3px solid var(--green); }
+  .field.b2 { border-left-color: var(--gold); }
+  .field.b3 { border-left-color: #7fb2d9; }
+  .field ul { list-style: none; margin-top: 10px; }
+  .field li { color: var(--dim); font-size: 14px; padding-left: 14px; position: relative; }
+  .field li::before { content: "·"; position: absolute; left: 3px; color: var(--green); }
+
+  /* ===== 登记台 ===== */
+  .reg {
+    background: linear-gradient(160deg, #12211a 0%, #101a1e 70%);
+    border: 1px solid #24402f; border-radius: 18px; padding: 28px;
+  }
+  .reg-row { margin-bottom: 20px; }
+  .reg-label { font-size: 13px; color: var(--dim); margin-bottom: 9px; letter-spacing: .5px; }
+  input[type="text"] {
+    width: 100%; padding: 14px 16px; font: inherit; font-size: 16px;
+    background: #0c1417; border: 1px solid var(--line); border-radius: 11px;
+    color: var(--text); outline: none; transition: .15s;
+  }
+  input[type="text"]:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(79,190,114,.12); }
+  .hint { font-size: 12.5px; color: #5d726b; margin-top: 7px; }
+  .chips { display: flex; gap: 12px; flex-wrap: wrap; }
+  .chip {
+    flex: 1 1 120px; text-align: center; cursor: pointer;
+    padding: 14px 0; border-radius: 11px; font-size: 16px;
+    background: #0c1417; border: 1px solid var(--line); color: #a9bdb6;
+    transition: .15s; user-select: none;
+  }
+  .chip:hover { border-color: #2c5c3e; }
+  .chip.on { background: #14301f; border-color: var(--green); color: var(--green); font-weight: 500; }
+  .err { color: var(--red); font-size: 13.5px; margin-top: 10px; display: none; }
+  .err.show { display: block; }
+  .result {
+    margin-top: 20px; padding: 18px; border-radius: 12px;
+    background: #0f2418; border: 1px solid var(--green-d); display: none;
+  }
+  .result.show { display: block; }
+  .cmd {
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 16px;
+    color: #7ee2a0; word-break: break-all;
+  }
+  .result p { font-size: 13.5px; color: var(--dim); margin-top: 10px; }
+
+  /* ===== 等级表 ===== */
+  .lv-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 720px) { .lv-grid { grid-template-columns: repeat(2, 1fr); } }
+  .lv {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px; text-align: center;
+  }
+  .lv .k { font-size: 13px; color: var(--green); letter-spacing: 1px; }
+  .lv .v { font-size: 20px; font-family: ui-monospace, Menlo, monospace; margin-top: 4px; }
+  .lv .u { font-size: 11.5px; color: #5d726b; }
+
+  /* ===== 指令表 ===== */
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--line); }
+  th { color: var(--dim); font-weight: 400; font-size: 13px; letter-spacing: .5px; }
+  td code {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: #0c1417; border: 1px solid var(--line);
+    padding: 3px 8px; border-radius: 6px; color: #9fe0b6; font-size: 13.5px;
+  }
+  td span { color: var(--dim); }
+
+  /* ===== FAQ ===== */
+  details {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 0 20px; margin-bottom: 10px;
+  }
+  summary {
+    cursor: pointer; padding: 16px 0; font-size: 15.5px;
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--green); font-size: 19px; }
+  details[open] summary::after { content: "−"; }
+  details p { padding: 0 0 18px; color: var(--dim); font-size: 14.5px; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 34px 0 46px;
+    color: #55665f; font-size: 13px;
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+  }
+
+  /* 回到顶部 */
+  #toTop {
+    position: fixed; right: 18px; bottom: 22px; z-index: 30;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(19,30,35,.92);
+    color: var(--dim); font-size: 18px; cursor: pointer;
+    opacity: 0; pointer-events: none; transition: .2s;
+    backdrop-filter: blur(6px);
+  }
+  #toTop.show { opacity: 1; pointer-events: auto; }
+  #toTop:hover { color: var(--green); border-color: var(--green); }
+
+  /* 当前区块高亮 */
+  .nav-links a.active { color: var(--green); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="cube"></span><span>星落临皋</span></div>
+    <nav class="nav-links">
+      <a href="#join">怎么进服</a>
+      <a href="#client">客户端</a>
+      <a href="#town">小镇</a>
+      <a href="#reg">登记</a>
+      <a href="#levels">等级</a>
+      <a href="#cmds">指令</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker"><i></i>桃花坞 · 原版生存</span>
+    <h1>星落<span>临皋</span></h1>
+    <p class="sub">一个靠红石、方块和分工活下来的小镇。三条路线：生电、建筑、农业，各干各的，互相喂饭。</p>
+
+    <div class="ipbar">
+      <div class="ip"><b>服务器地址</b><span id="ipText">play.taohuawu.online</span></div>
+      <button class="btn" id="copyIp">复制地址</button>
+      <div class="ip"><b>玩家群</b><span id="qqText">1134315672</span></div>
+      <button class="btn ghost" id="copyQq">复制群号</button>
+    </div>
+
+    <div class="tags">
+      <span class="tag">Java 版</span>
+      <span class="tag">26.3 · Fabric 0.20.1 推荐</span>
+      <span class="tag">生电 / 建筑 / 农业</span>
+      <span class="tag">十级贡献体系</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 怎么进服 ===== -->
+<section id="join">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 / 进服</div>
+      <h2>三步进来，别跳过第二步</h2>
+      <p class="sec-desc">没登记也能进服，但在小镇里查不到你、分不到组、拿不到等级。</p>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <span class="step-n">01</span>
+        <h3><span class="dot" style="background:var(--green)"></span><span>加群</span></h3>
+        <p>加 QQ 群 <b>1134315672</b>，群公告里有最新地址、客户端版本和临时停机通知。</p>
+      </div>
+      <div class="card">
+        <span class="step-n">02</span>
+        <h3><span class="dot" style="background:var(--gold)"></span><span>登记游戏 ID</span></h3>
+        <p>群里 @机器人 发一句「登记 你的游戏ID 生电」，或在下面的登记台生成这句话。领域之后可以改。</p>
+      </div>
+      <div class="card">
+        <span class="step-n">03</span>
+        <h3><span class="dot" style="background:#7fb2d9"></span><span>进服</span></h3>
+        <p>客户端选 26.3（Fabric 0.20.1），添加服务器 <b>play.taohuawu.online</b> 就能连。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 客户端 ===== -->
+<section id="client">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 / 客户端</div>
+      <h2>先把客户端弄对，再谈进服</h2>
+      <p class="sec-desc">绝大多数连不上都是版本或协议对不上，跟网络没关系。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3><span class="dot" style="background:var(--green)"></span><span>启动器</span></h3>
+        <p>官方启动器、PCL2、HMCL 都行，认得版本和 Fabric 就能用。别用来源不明的整合包启动器。</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--green)"></span><span>版本</span></h3>
+        <p>推荐 <b>26.3 + Fabric 0.20.1</b>；<b>26.2 + Fabric 0.19.3</b> 也能连。不要用快照或没测过的合并版。</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--gold)"></span><span>内存</span></h3>
+        <p>给游戏分配 4~8 GB。低于 4 GB 会在生电区掉帧甚至崩端；别把启动器默认的 2 GB 直接带进来。</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:#7fb2d9"></span><span>连服务器</span></h3>
+        <p>多人游戏 → 添加服务器 → 名称随便填，地址填 <b>play.taohuawu.online</b>，端口留空用默认。</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;border-color:#3a3120;background:#1a1710">
+      <p style="color:#c9b48a">需要装哪些模组以群公告为准，别自己往里堆。客户端能进、进服报版本不符，九成是启动器把你切到了别的版本。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 小镇 ===== -->
+<section id="town">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 / 小镇</div>
+      <h2>星落临皋：三条路线，一座镇子</h2>
+      <p class="sec-desc">主基地在红石区，往东是农田，往北是建筑群。谁擅长什么就登记什么，组里按领域分权限。</p>
+    </div>
+    <div class="grid g3">
+      <div class="card field">
+        <h3><span class="dot" style="background:var(--green)"></span><span>生电</span></h3>
+        <p>红石、自动化、刷怪塔、矿车物流。镇上的公共机器基本都在这一组手里。</p>
+        <ul><li>刷怪塔 / 农场自动化</li><li>物品分类与运输</li><li>区块加载与性能调优</li></ul>
+      </div>
+      <div class="card field b2">
+        <h3><span class="dot" style="background:var(--gold)"></span><span>建筑</span></h3>
+        <p>房屋、地标、景观、内饰。提交建筑截图能拿贡献分，打分按方块数和画面质量。</p>
+        <ul><li>地标与公共建筑</li><li>地形与景观改造</li><li>内饰与细节</li></ul>
+      </div>
+      <div class="card field b3">
+        <h3><span class="dot" style="background:#7fb2d9"></span><span>农业</span></h3>
+        <p>种植、牧场、村民交易大厅、渔猎。镇子的口粮和附魔书都从这里出。</p>
+        <ul><li>作物与树木农场</li><li>动物与村民繁殖</li><li>交易大厅维护</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 登记台 ===== -->
+<section id="reg">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 / 登记</div>
+      <h2>登记台</h2>
+      <p class="sec-desc">填完生成一句话，复制到群里 @机器人 发送即可。这里只做格式校验，数据要机器人收到才算登记成功。</p>
+    </div>
+
+    <div class="reg">
+      <div class="reg-row">
+        <div class="reg-label">游戏 ID（正版 ID，区分大小写）</div>
+        <input type="text" id="gameId" placeholder="例：Shawn120327" maxlength="16" autocomplete="off" />
+        <div class="hint">3~16 位，只能是字母、数字、下划线</div>
+      </div>
+
+      <div class="reg-row">
+        <div class="reg-label">擅长领域（选一个，之后可以改）</div>
+        <div class="chips" id="chips">
+          <div class="chip" data-cat="生电">生电</div>
+          <div class="chip" data-cat="建筑">建筑</div>
+          <div class="chip" data-cat="农业">农业</div>
+        </div>
+      </div>
+
+      <div class="err" id="err"></div>
+
+      <button class="btn" id="genBtn">生成登记指令</button>
+
+      <div class="result" id="result">
+        <div class="cmd" id="cmdText"></div>
+        <p>先在群里 @机器人，再把这句话粘贴发送。机器人回「登记完成」就算好了，之后发「我的资料」能看到等级。</p>
+        <button class="btn ghost" id="copyCmd" style="margin-top:14px">复制这句话</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 等级 ===== -->
+<section id="levels">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 / 等级</div>
+      <h2>十级贡献体系</h2>
+      <p class="sec-desc">按累计贡献分升级，分数由管理员按贡献调整。等级会写进群名片：名字 | 领域等级 | 职位。</p>
+    </div>
+    <div class="lv-grid" id="lvGrid"></div>
+
+    <div class="card" id="calcCard" style="margin-top:22px">
+      <h3><span class="dot" style="background:var(--green)"></span><span>算一下自己离下一级还差多少</span></h3>
+      <p style="color:var(--dim);font-size:14px;margin-bottom:14px">分数在群里发「我的资料」能看到。这里只做换算，不读你的数据。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" id="ptsInput" placeholder="输入累计贡献分，例：85" inputmode="numeric" style="flex:1 1 200px" />
+        <button class="btn ghost" id="calcBtn" style="flex:0 0 auto">换算</button>
+      </div>
+      <div class="result" id="calcResult" style="margin-top:16px">
+        <div class="cmd" id="calcText" style="font-size:15px"></div>
+        <p id="calcSub"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 指令 ===== -->
+<section id="cmds">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 / 指令</div>
+      <h2>群内指令</h2>
+      <p class="sec-desc">全部在群里 @机器人 后发送，例子里的游戏 ID 换成你自己的。</p>
+    </div>
+    <div class="card" style="padding:8px 14px">
+      <table>
+        <thead><tr><th style="width:30%">做什么</th><th>发什么</th></tr></thead>
+        <tbody>
+          <tr><td><span>登记 / 改登记</span></td><td><code>登记 Shawn120327 生电</code></td></tr>
+          <tr><td><span>加一个领域</span></td><td><code>加入 建筑</code></td></tr>
+          <tr><td><span>退出领域</span></td><td><code>退出 建筑</code></td></tr>
+          <tr><td><span>看自己的档案</span></td><td><code>我的资料</code></td></tr>
+          <tr><td><span>查头衔与名片</span></td><td><code>头衔</code></td></tr>
+          <tr><td><span>某领域都有谁</span></td><td><code>分类成员 生电</code></td></tr>
+          <tr><td><span>领域排行榜</span></td><td><code>贡献榜 生电</code></td></tr>
+          <tr><td><span>提交建筑拿分</span></td><td><code>申请建筑 1200方块 坐标 100 64 -200</code></td></tr>
+          <tr><td><span>看自己的建筑记录</span></td><td><code>我的建筑</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 / 常见问题</div>
+      <h2>进服前先看这几条</h2>
+    </div>
+
+    <details>
+      <summary><span>没登记会怎么样？</span></summary>
+      <p>能进服、能玩，但机器人不认你：群名片显示「无登记」，分不到小镇的领域组，拿不到等级和贡献分，建筑评分也记不到你头上。</p>
+    </details>
+    <details>
+      <summary><span>客户端要用哪个版本？</span></summary>
+      <p>推荐 26.3（Fabric 0.20.1）。26.2（Fabric 0.19.3）也能连。版本号变的时候以群公告为准，别自己升到未经测试的快照。</p>
+    </details>
+    <details>
+      <summary><span>换领域要把旧的退掉吗？</span></summary>
+      <p>要。加入是叠加的，只想干一件事就先「退出 旧领域」再「加入 新领域」。已得的贡献分不会因为退出而清零。</p>
+    </details>
+    <details>
+      <summary><span>贡献分怎么来？</span></summary>
+      <p>主要有两条：提交建筑（按方块数分档，画面质量好会上一档），以及管理员按日常贡献手工加分。分数累计到门槛就升级。</p>
+    </details>
+    <details>
+      <summary><span>为什么群里 @机器人 有时没反应？</span></summary>
+      <p>机器人只在这个群回话，别的群一律不发言。另外先 @ 再发内容，单独发一句「登记」它也只会回格式说明。</p>
+    </details>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>桃花坞 · 星落临皋 · 玩家自建页面</span>
+  <span>版本与规则以群公告为准 · 更新 2026-12-05</span>
+</footer>
+
+<button id="toTop" title="回到顶部" aria-label="回到顶部">↑</button>
+
+<script>
+  /* ===== 等级数据（和机器人一致） ===== */
+  var LEVELS = [10, 25, 50, 80, 120, 170, 230, 300, 380, 500];
+  var CN = ["一","二","三","四","五","六","七","八","九","十"];
+
+  (function renderLevels() {
+    var box = document.getElementById("lvGrid");
+    var html = "";
+    for (var i = 0; i < LEVELS.length; i++) {
+      html += '<div class="lv"><div class="k">Lv' + (i + 1) + ' · ' + CN[i] + '级</div>'
+            + '<div class="v">' + LEVELS[i] + '</div><div class="u">分</div></div>';
+    }
+    box.innerHTML = html;
+  })();
+
+  /* ===== 复制工具 ===== */
+  function copy(text, btn) {
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = "已复制";
+      setTimeout(function () { btn.textContent = old; }, 1500);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  }
+  function fallback(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById("copyIp").addEventListener("click", function () {
+    copy(document.getElementById("ipText").textContent, this);
+  });
+
+  /* ===== 登记台 ===== */
+  var cat = "";
+  var chips = document.querySelectorAll(".chip");
+  var errBox = document.getElementById("err");
+  var input = document.getElementById("gameId");
+  var result = document.getElementById("result");
+
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].addEventListener("click", function () {
+      for (var j = 0; j < chips.length; j++) chips[j].classList.remove("on");
+      this.classList.add("on");
+      cat = this.getAttribute("data-cat");
+      showErr("");
+      result.classList.remove("show");
+    });
+  }
+
+  input.addEventListener("input", function () {
+    this.value = this.value.replace(/\s/g, "");
+    showErr("");
+    result.classList.remove("show");
+  });
+
+  function showErr(msg) {
+    if (msg) { errBox.textContent = msg; errBox.classList.add("show"); }
+    else { errBox.textContent = ""; errBox.classList.remove("show"); }
+  }
+
+  var last = null;
+  try { last = JSON.parse(localStorage.getItem("reg") || "null"); } catch (e) {}
+  if (last && last.id) input.value = last.id;
+  if (last && last.cat) {
+    cat = last.cat;
+    for (var k = 0; k < chips.length; k++) {
+      if (chips[k].getAttribute("data-cat") === cat) chips[k].classList.add("on");
+    }
+  }
+
+  document.getElementById("genBtn").addEventListener("click", function () {
+    var id = input.value.trim();
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(id)) {
+      showErr("游戏 ID 只能是 3~16 位字母、数字、下划线");
+      return;
+    }
+    if (!cat) { showErr("先选一个擅长领域"); return; }
+    var cmd = "登记 " + id + " " + cat;
+    document.getElementById("cmdText").textContent = cmd;
+    result.classList.add("show");
+    showErr("");
+    try { localStorage.setItem("reg", JSON.stringify({ id: id, cat: cat })); } catch (e) {}
+  });
+
+  document.getElementById("copyCmd").addEventListener("click", function () {
+    copy(document.getElementById("cmdText").textContent, this);
+  });
+
+  /* ===== 等级换算 ===== */
+  document.getElementById("copyQq").addEventListener("click", function () {
+    copy(document.getElementById("qqText").textContent, this);
+  });
+
+  function levelOf(p) {
+    var lv = 0;
+    for (var i = 0; i < LEVELS.length; i++) { if (p >= LEVELS[i]) lv = i + 1; else break; }
+    return lv;
+  }
+
+  document.getElementById("calcBtn").addEventListener("click", function () {
+    var raw = document.getElementById("ptsInput").value.replace(/[^\d]/g, "");
+    var box = document.getElementById("calcResult");
+    if (raw === "") { document.getElementById("calcText").textContent = "先填一个分数"; box.classList.add("show"); return; }
+    var p = parseInt(raw, 10);
+    var lv = levelOf(p);
+    var text, sub;
+    if (lv === 0) {
+      text = "Lv0 · 还没定级";
+      sub = "满 " + LEVELS[0] + " 分进入 Lv1（一级），还差 " + (LEVELS[0] - p) + " 分。";
+    } else if (lv === LEVELS.length) {
+      text = "Lv10 · 十级（满级）";
+      sub = "已满级，" + p + " 分。";
+    } else {
+      var need = LEVELS[lv];
+      text = "Lv" + lv + " · " + CN[lv - 1] + "级";
+      sub = "下一级 Lv" + (lv + 1) + " 要 " + need + " 分，还差 " + (need - p) + " 分。";
+    }
+    document.getElementById("calcText").textContent = text;
+    document.getElementById("calcSub").textContent = sub;
+    box.classList.add("show");
+  });
+
+  /* ===== 导航高亮 + 回到顶部 ===== */
+  var links = document.querySelectorAll(".nav-links a");
+  var secs = [];
+  for (var m = 0; m < links.length; m++) {
+    var id = links[m].getAttribute("href").slice(1);
+    var el = document.getElementById(id);
+    if (el) secs.push({ link: links[m], el: el });
+  }
+
+  function onScroll() {
+    var top = window.scrollY + 120;
+    var cur = null;
+    for (var n = 0; n < secs.length; n++) {
+      if (secs[n].el.offsetTop <= top) cur = secs[n].link;
+    }
+    for (var q = 0; q < links.length; q++) links[q].classList.remove("active");
+    if (cur) cur.classList.add("active");
+    var btn = document.getElementById("toTop");
+    if (window.scrollY > 600) btn.classList.add("show"); else btn.classList.remove("show");
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  document.getElementById("toTop").addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>
