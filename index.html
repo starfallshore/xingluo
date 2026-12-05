@@ -59,7 +59,15 @@
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
   /* ===== 首屏 ===== */
-  .hero { padding: 84px 0 56px; position: relative; overflow: hidden; }
+  .hero {
+    padding: 92px 0 62px; position: relative; overflow: hidden;
+    background: #0a1013 url("./hero.jpg") center 28% / cover no-repeat;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(6,12,15,.52) 0%, rgba(8,14,17,.80) 46%, #0c1417 97%);
+  }
+  .hero .wrap { position: relative; z-index: 2; }
   .hero::after {
     content: ""; position: absolute; inset: 0;
     background-image: linear-gradient(rgba(79,190,114,.045) 1px, transparent 1px),
@@ -106,7 +114,45 @@
   .tag {
     font-size: 13px; color: var(--dim);
     border: 1px solid var(--line); border-radius: 8px; padding: 5px 11px;
+    backdrop-filter: blur(4px); background: rgba(12,20,23,.45);
   }
+
+  /* ===== 首屏 · 分区 ===== */
+  .zone {
+    margin-top: 30px; padding: 18px 18px 16px;
+    background: rgba(9,16,19,.58);
+    border: 1px solid rgba(120,180,150,.20);
+    border-radius: 16px;
+    backdrop-filter: blur(9px);
+  }
+  .zone-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 13px; }
+  .zone-head b { font-size: 15px; letter-spacing: 3px; color: var(--text); }
+  .zone-head span { font-size: 13px; color: var(--dim); }
+  .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 720px) { .zone-grid { grid-template-columns: 1fr; } }
+  .zone-item {
+    background: rgba(19,30,35,.74); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px 16px 15px;
+  }
+  .zone-item.on { border-color: #2c4a36; }
+  .zone-item.off { opacity: .78; }
+  .zone-item .row { display: flex; align-items: center; gap: 10px; }
+  .zone-item h3 { font-size: 16.5px; margin: 0; }
+  .zone-foot {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    margin-top: 14px; padding-top: 13px; border-top: 1px dashed rgba(120,180,150,.16);
+    font-size: 13px; color: var(--dim);
+  }
+  .zone-foot a { color: #8fd3a8; text-decoration: none; border-bottom: 1px solid rgba(143,211,168,.35); }
+  .zone-foot a:hover { color: var(--green); }
+  .zone-foot .tip { margin-left: auto; font-size: 12.5px; }
+  .zone-item .ip2 {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 14.5px; color: #cfe6d8; margin-top: 7px; word-break: break-all;
+  }
+  .zone-item .ip2.dim { color: #6b8079; font-size: 13px; font-family: inherit; }
+  .zone-item .meta { font-size: 12.5px; color: var(--dim); margin-top: 5px; }
+  .zone-item .btn { padding: 8px 15px; font-size: 13px; margin-top: 11px; border-radius: 9px; }
 
   /* ===== 通用区块 ===== */
   section { padding: 56px 0; border-top: 1px solid var(--line); }
@@ -283,7 +329,7 @@
   <div class="nav">
     <div class="brand"><span class="cube"></span><span>星落临皋</span></div>
     <nav class="nav-links">
-      <a href="#servers">两个服</a>
+      <a href="#servers">分区</a>
       <a href="#join">怎么进服</a>
       <a href="#client">客户端</a>
       <a href="#town">小镇</a>
@@ -303,8 +349,6 @@
     <p class="sub">一个靠红石、方块和分工活下来的小镇。三条路线：生电、建筑、农业，各干各的，互相喂饭。</p>
 
     <div class="ipbar">
-      <div class="ip"><b>服务器地址</b><span id="ipText">play.taohuawu.online</span></div>
-      <button class="btn" id="copyIp">复制地址</button>
       <div class="ip"><b>玩家群</b><span id="qqText">1134315672</span></div>
       <button class="btn ghost" id="copyQq">复制群号</button>
     </div>
@@ -315,56 +359,39 @@
       <span class="tag">生电 / 建筑 / 农业</span>
       <span class="tag">十级贡献体系</span>
     </div>
+
+    <!-- 分区块：两台服的状态 -->
+    <div class="zone" id="servers">
+      <div class="zone-head"><b>分区</b><span>两台服各有一份星落临皋，先看哪台开着</span></div>
+      <div class="zone-grid">
+        <div class="zone-item on">
+          <div class="row"><h3>桃花坞</h3><span class="badge on"><i></i>运行中</span></div>
+          <div class="ip2">play.taohuawu.online</div>
+          <div class="meta">26.3 · Fabric 0.20.1 ｜ 生电 / 建筑 / 农业 ｜ 日常活动在这台</div>
+          <button class="btn" data-copy="play.taohuawu.online">复制地址</button>
+        </div>
+        <div class="zone-item off">
+          <div class="row"><h3>樱梨</h3><span class="badge off"><i></i>检修中</span></div>
+          <div class="ip2 dim">地址以群公告为准</div>
+          <div class="meta">版本与桃花坞一致 ｜ 同一套等级与领域 ｜ 恢复后群里通知</div>
+          <button class="btn ghost" disabled>暂时关闭</button>
+        </div>
+      </div>
+      <div class="zone-foot">
+        <a href="#join">怎么进服 →</a>
+        <a href="#town">镇子在盖什么 →</a>
+        <a href="#levels">等级怎么算 →</a>
+        <span class="tip">樱梨恢复后，这里的状态会跟着改</span>
+      </div>
+    </div>
   </div>
 </div>
-
-<!-- ===== 两个服 ===== -->
-<section id="servers">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num">01 / 两个服</div>
-      <h2>星落临皋有两台，先看哪台开着</h2>
-      <p class="sec-desc">桃花坞和樱梨各有一份星落临皋。别默认都开着——进服前先确认状态，免得白等。</p>
-    </div>
-    <div class="srv-grid">
-      <div class="srv on">
-        <div class="srv-top">
-          <h3>桃花坞</h3>
-          <span class="badge on"><i></i>运行中</span>
-        </div>
-        <div class="srv-ip">play.taohuawu.online</div>
-        <ul>
-          <li>版本：26.3 · Fabric 0.20.1</li>
-          <li>小镇：星落临皋（生电 / 建筑 / 农业）</li>
-          <li>日常活动、登记与建筑评分主要在这台</li>
-        </ul>
-        <button class="btn" data-copy="play.taohuawu.online">复制地址</button>
-      </div>
-      <div class="srv off">
-        <div class="srv-top">
-          <h3>樱梨</h3>
-          <span class="badge off"><i></i>检修中</span>
-        </div>
-        <div class="srv-ip dim">地址以群公告为准</div>
-        <ul>
-          <li>版本：与桃花坞保持一致</li>
-          <li>小镇：星落临皋（同一套等级与领域）</li>
-          <li>开服时间不定，恢复后群里会通知</li>
-        </ul>
-        <button class="btn ghost" disabled>暂时关闭</button>
-      </div>
-    </div>
-    <div class="card" style="margin-top:16px;border-color:#3a3120;background:#1a1710">
-      <p style="color:#c9b48a">两台服的进度不互通，别把建筑盖到另一边等自己。正在检修的那台，具体恢复时间只看群公告，别信截图。</p>
-    </div>
-  </div>
-</section>
 
 <!-- ===== 怎么进服 ===== -->
 <section id="join">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">02 / 进服</div>
+      <div class="sec-num">01 / 进服</div>
       <h2>三步进来，别跳过第二步</h2>
       <p class="sec-desc">没登记也能进服，但在小镇里查不到你、分不到组、拿不到等级。</p>
     </div>
@@ -392,7 +419,7 @@
 <section id="client">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">03 / 客户端</div>
+      <div class="sec-num">02 / 客户端</div>
       <h2>先把客户端弄对，再谈进服</h2>
       <p class="sec-desc">绝大多数连不上都是版本或协议对不上，跟网络没关系。</p>
     </div>
@@ -424,7 +451,7 @@
 <section id="town">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">04 / 小镇</div>
+      <div class="sec-num">03 / 小镇</div>
       <h2>星落临皋：三条路线，一座镇子</h2>
       <p class="sec-desc">主基地在红石区，往东是农田，往北是建筑群。谁擅长什么就登记什么，组里按领域分权限。</p>
     </div>
@@ -452,7 +479,7 @@
 <section id="reg">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">05 / 登记</div>
+      <div class="sec-num">04 / 登记</div>
       <h2>登记台</h2>
       <p class="sec-desc">填完生成一句话，复制到群里 @机器人 发送即可。这里只做格式校验，数据要机器人收到才算登记成功。</p>
     </div>
@@ -490,7 +517,7 @@
 <section id="levels">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">06 / 等级</div>
+      <div class="sec-num">05 / 等级</div>
       <h2>十级贡献体系</h2>
       <p class="sec-desc">按累计贡献分升级，分数由管理员按贡献调整。等级会写进群名片：名字 | 领域等级 | 职位。</p>
     </div>
@@ -515,7 +542,7 @@
 <section id="cmds">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">07 / 指令</div>
+      <div class="sec-num">06 / 指令</div>
       <h2>群内指令</h2>
       <p class="sec-desc">全部在群里 @机器人 后发送，例子里的游戏 ID 换成你自己的。</p>
     </div>
@@ -542,7 +569,7 @@
 <section id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">08 / 常见问题</div>
+      <div class="sec-num">07 / 常见问题</div>
       <h2>进服前先看这几条</h2>
     </div>
 
@@ -615,9 +642,11 @@
     document.body.removeChild(ta);
   }
 
-  document.getElementById("copyIp").addEventListener("click", function () {
-    copy(document.getElementById("ipText").textContent, this);
-  });
+  if (document.getElementById("copyIp")) {
+    document.getElementById("copyIp").addEventListener("click", function () {
+      copy(document.getElementById("ipText").textContent, this);
+    });
+  }
 
   /* ===== 登记台 ===== */
   var cat = "";
