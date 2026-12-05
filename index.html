@@ -60,7 +60,7 @@
 
   /* ===== 首屏 ===== */
   .hero {
-    padding: 92px 0 62px; position: relative; overflow: hidden;
+    padding: 104px 0 68px; position: relative; overflow: hidden;
     background: #0a1013 url("./hero.jpg") center 28% / cover no-repeat;
   }
   .hero::before {
@@ -153,6 +153,12 @@
   .zone-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 13px; }
   .zone-head b { font-size: 15px; letter-spacing: 3px; color: #0f2a1d; }
   .zone-head span { font-size: 13px; color: #2b4036; }
+  .zone-links { margin-left: auto; display: flex; gap: 16px; flex-wrap: wrap; }
+  .zone-links a {
+    font-size: 13px; color: #0d6b39; text-decoration: none;
+    border-bottom: 1px solid rgba(13,107,57,.38); padding-bottom: 1px;
+  }
+  .zone-links a:hover { color: #0a5329; }
   .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 720px) { .zone-grid { grid-template-columns: 1fr; } }
   .zone-item {
@@ -383,25 +389,18 @@
 <!-- ===== 首屏 ===== -->
 <div class="hero">
   <div class="wrap">
-    <span class="kicker"><i></i>桃花坞 · 原版生存</span>
     <h1>星落<span>临皋</span></h1>
-    <p class="sub">一个靠红石、方块和分工活下来的小镇。三条路线：生电、建筑、农业，各干各的，互相喂饭。</p>
-
-    <div class="ipbar">
-      <div class="ip"><b>玩家群</b><span id="qqText">1134315672</span></div>
-      <button class="btn ghost" id="copyQq">复制群号</button>
-    </div>
-
-    <div class="tags">
-      <span class="tag">Java 版</span>
-      <span class="tag">26.3 · Fabric 0.20.1 推荐</span>
-      <span class="tag">生电 / 建筑 / 农业</span>
-      <span class="tag">十级贡献体系</span>
-    </div>
 
     <!-- 分区块：两台服的状态 -->
     <div class="zone" id="servers">
-      <div class="zone-head"><b>分区</b><span>两台服各有一份星落临皋，先看哪台开着</span></div>
+      <div class="zone-head">
+        <b>分区</b><span>两台服各有一份星落临皋，先看哪台开着</span>
+        <div class="zone-links">
+          <a href="#join">怎么进服</a>
+          <a href="#town">镇子在盖什么</a>
+          <a href="#levels">等级怎么算</a>
+        </div>
+      </div>
       <div class="zone-grid">
         <div class="zone-item on">
           <div class="row"><h3>桃花坞</h3><span class="badge on"><i></i>运行中</span></div>
@@ -420,12 +419,6 @@
             <a class="site-link" href="https://www.eririlily.cn" target="_blank" rel="noopener">官网 ↗</a>
           </div>
         </div>
-      </div>
-      <div class="zone-foot">
-        <a href="#join">怎么进服 →</a>
-        <a href="#town">镇子在盖什么 →</a>
-        <a href="#levels">等级怎么算 →</a>
-        <span class="tip">樱梨恢复后，这里的状态会跟着改</span>
       </div>
     </div>
   </div>
@@ -757,9 +750,11 @@
     });
   }
 
-  document.getElementById("copyQq").addEventListener("click", function () {
-    copy(document.getElementById("qqText").textContent, this);
-  });
+  if (document.getElementById("copyQq")) {
+    document.getElementById("copyQq").addEventListener("click", function () {
+      copy(document.getElementById("qqText").textContent, this);
+    });
+  }
 
   function levelOf(p) {
     var lv = 0;
