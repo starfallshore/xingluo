@@ -185,6 +185,40 @@
   }
   .result p { font-size: 13.5px; color: var(--dim); margin-top: 10px; }
 
+  /* ===== 两个服 ===== */
+  .srv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .srv-grid { grid-template-columns: 1fr; } }
+  .srv {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px 20px 22px;
+    display: flex; flex-direction: column;
+  }
+  .srv.on { border-color: #2c4a36; }
+  .srv.off { opacity: .82; }
+  .srv-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .srv-top h3 { font-size: 19px; }
+  .badge {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--dim);
+  }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .badge.on { color: #7ee2a0; border-color: #2c4a36; background: rgba(79,190,114,.08); }
+  .badge.on i { background: #4fbe72; box-shadow: 0 0 8px #4fbe72; }
+  .badge.off { color: #d8b267; border-color: #45391f; background: rgba(216,178,103,.07); }
+  .badge.off i { background: #d8b267; }
+  .srv-ip {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 16px; color: #cfe6d8; margin-bottom: 14px;
+    word-break: break-all;
+  }
+  .srv-ip.dim { color: #6b8079; font-size: 14px; }
+  .srv ul { list-style: none; margin-bottom: 18px; }
+  .srv li { color: var(--dim); font-size: 14px; padding: 4px 0; }
+  .srv li::before { content: "·"; color: var(--green); margin-right: 8px; }
+  .srv .btn { margin-top: auto; align-self: flex-start; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+
   /* ===== 等级表 ===== */
   .lv-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
   @media (max-width: 720px) { .lv-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -249,6 +283,7 @@
   <div class="nav">
     <div class="brand"><span class="cube"></span><span>星落临皋</span></div>
     <nav class="nav-links">
+      <a href="#servers">两个服</a>
       <a href="#join">怎么进服</a>
       <a href="#client">客户端</a>
       <a href="#town">小镇</a>
@@ -283,11 +318,53 @@
   </div>
 </div>
 
+<!-- ===== 两个服 ===== -->
+<section id="servers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 / 两个服</div>
+      <h2>星落临皋有两台，先看哪台开着</h2>
+      <p class="sec-desc">桃花坞和樱梨各有一份星落临皋。别默认都开着——进服前先确认状态，免得白等。</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv on">
+        <div class="srv-top">
+          <h3>桃花坞</h3>
+          <span class="badge on"><i></i>运行中</span>
+        </div>
+        <div class="srv-ip">play.taohuawu.online</div>
+        <ul>
+          <li>版本：26.3 · Fabric 0.20.1</li>
+          <li>小镇：星落临皋（生电 / 建筑 / 农业）</li>
+          <li>日常活动、登记与建筑评分主要在这台</li>
+        </ul>
+        <button class="btn" data-copy="play.taohuawu.online">复制地址</button>
+      </div>
+      <div class="srv off">
+        <div class="srv-top">
+          <h3>樱梨</h3>
+          <span class="badge off"><i></i>检修中</span>
+        </div>
+        <div class="srv-ip dim">地址以群公告为准</div>
+        <ul>
+          <li>版本：与桃花坞保持一致</li>
+          <li>小镇：星落临皋（同一套等级与领域）</li>
+          <li>开服时间不定，恢复后群里会通知</li>
+        </ul>
+        <button class="btn ghost" disabled>暂时关闭</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;border-color:#3a3120;background:#1a1710">
+      <p style="color:#c9b48a">两台服的进度不互通，别把建筑盖到另一边等自己。正在检修的那台，具体恢复时间只看群公告，别信截图。</p>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 怎么进服 ===== -->
 <section id="join">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">01 / 进服</div>
+      <div class="sec-num">02 / 进服</div>
       <h2>三步进来，别跳过第二步</h2>
       <p class="sec-desc">没登记也能进服，但在小镇里查不到你、分不到组、拿不到等级。</p>
     </div>
@@ -315,7 +392,7 @@
 <section id="client">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">02 / 客户端</div>
+      <div class="sec-num">03 / 客户端</div>
       <h2>先把客户端弄对，再谈进服</h2>
       <p class="sec-desc">绝大多数连不上都是版本或协议对不上，跟网络没关系。</p>
     </div>
@@ -347,7 +424,7 @@
 <section id="town">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">03 / 小镇</div>
+      <div class="sec-num">04 / 小镇</div>
       <h2>星落临皋：三条路线，一座镇子</h2>
       <p class="sec-desc">主基地在红石区，往东是农田，往北是建筑群。谁擅长什么就登记什么，组里按领域分权限。</p>
     </div>
@@ -375,7 +452,7 @@
 <section id="reg">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">04 / 登记</div>
+      <div class="sec-num">05 / 登记</div>
       <h2>登记台</h2>
       <p class="sec-desc">填完生成一句话，复制到群里 @机器人 发送即可。这里只做格式校验，数据要机器人收到才算登记成功。</p>
     </div>
@@ -413,7 +490,7 @@
 <section id="levels">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">05 / 等级</div>
+      <div class="sec-num">06 / 等级</div>
       <h2>十级贡献体系</h2>
       <p class="sec-desc">按累计贡献分升级，分数由管理员按贡献调整。等级会写进群名片：名字 | 领域等级 | 职位。</p>
     </div>
@@ -438,7 +515,7 @@
 <section id="cmds">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">06 / 指令</div>
+      <div class="sec-num">07 / 指令</div>
       <h2>群内指令</h2>
       <p class="sec-desc">全部在群里 @机器人 后发送，例子里的游戏 ID 换成你自己的。</p>
     </div>
@@ -465,7 +542,7 @@
 <section id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">07 / 常见问题</div>
+      <div class="sec-num">08 / 常见问题</div>
       <h2>进服前先看这几条</h2>
     </div>
 
@@ -599,6 +676,14 @@
   });
 
   /* ===== 等级换算 ===== */
+  /* ===== 通用复制按钮 ===== */
+  var copyBtns = document.querySelectorAll("[data-copy]");
+  for (var ci = 0; ci < copyBtns.length; ci++) {
+    copyBtns[ci].addEventListener("click", function () {
+      copy(this.getAttribute("data-copy"), this);
+    });
+  }
+
   document.getElementById("copyQq").addEventListener("click", function () {
     copy(document.getElementById("qqText").textContent, this);
   });
