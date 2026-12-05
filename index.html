@@ -159,6 +159,26 @@
     border-bottom: 1px solid rgba(13,107,57,.38); padding-bottom: 1px;
   }
   .zone-links a:hover { color: #0a5329; }
+  .zone-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .ztab {
+    font: inherit; font-size: 13.5px; cursor: pointer;
+    padding: 8px 15px; border-radius: 999px;
+    border: 1px solid rgba(20,48,36,.20);
+    background: rgba(255,255,255,.40);
+    color: #14362a; transition: .16s;
+  }
+  .ztab:hover { background: rgba(255,255,255,.62); }
+  .ztab.active { background: #147a44; border-color: #147a44; color: #fff; }
+  .zone-body {
+    margin-top: 13px; border-radius: 14px; overflow: hidden;
+    background: rgba(8,16,14,.90);
+    border: 1px solid rgba(160,220,190,.14);
+  }
+  .zone-body .wrap { max-width: none; padding: 0; }
+  .pane { display: none; padding: 24px 24px 26px; }
+  .pane.active { display: block; }
+  .pane .sec-head { margin-bottom: 22px; }
+  @media (max-width: 720px) { .pane { padding: 18px 16px 20px; } }
   .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 720px) { .zone-grid { grid-template-columns: 1fr; } }
   .zone-item {
@@ -420,12 +440,16 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== 怎么进服 ===== -->
-<section id="join">
+      <div class="zone-tabs" role="tablist">
+        <button class="ztab active" data-pane="join" type="button">进服</button>
+        <button class="ztab" data-pane="client" type="button">客户端</button>
+        <button class="ztab" data-pane="town" type="button">小镇</button>
+        <button class="ztab" data-pane="reg" type="button">登记</button>
+        <button class="ztab" data-pane="levels" type="button">等级</button>
+        <button class="ztab" data-pane="cmds" type="button">指令</button>
+        <button class="ztab" data-pane="faq" type="button">常见问题</button>
+      </div>
+      <div class="zone-body"><div class="pane active" id="join" data-pane="join">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-num">01 / 进服</div>
@@ -450,10 +474,9 @@
       </div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ===== 客户端 ===== -->
-<section id="client">
+<div class="pane" id="client" data-pane="client">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-num">02 / 客户端</div>
@@ -482,10 +505,9 @@
       <p style="color:#c9b48a">需要装哪些模组以群公告为准，别自己往里堆。客户端能进、进服报版本不符，九成是启动器把你切到了别的版本。</p>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ===== 小镇 ===== -->
-<section id="town">
+<div class="pane" id="town" data-pane="town">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-num">03 / 小镇</div>
@@ -510,10 +532,9 @@
       </div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ===== 登记台 ===== -->
-<section id="reg">
+<div class="pane" id="reg" data-pane="reg">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-num">04 / 登记</div>
@@ -548,10 +569,9 @@
       </div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ===== 等级 ===== -->
-<section id="levels">
+<div class="pane" id="levels" data-pane="levels">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-num">05 / 等级</div>
@@ -573,10 +593,9 @@
       </div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ===== 指令 ===== -->
-<section id="cmds">
+<div class="pane" id="cmds" data-pane="cmds">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-num">06 / 指令</div>
@@ -600,10 +619,9 @@
       </table>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ===== FAQ ===== -->
-<section id="faq">
+<div class="pane" id="faq" data-pane="faq">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-num">07 / 常见问题</div>
@@ -631,7 +649,12 @@
       <p>机器人只在这个群回话，别的群一律不发言。另外先 @ 再发内容，单独发一句「登记」它也只会回格式说明。</p>
     </details>
   </div>
-</section>
+</div>
+
+      </div>
+    </div>
+  </div>
+</div>
 
 <footer class="wrap">
   <span>桃花坞 · 星落临皋 · 玩家自建页面</span>
@@ -785,28 +808,52 @@
     box.classList.add("show");
   });
 
-  /* ===== 导航高亮 + 回到顶部 ===== */
-  var links = document.querySelectorAll(".nav-links a");
-  var secs = [];
-  for (var m = 0; m < links.length; m++) {
-    var id = links[m].getAttribute("href").slice(1);
-    var el = document.getElementById(id);
-    if (el) secs.push({ link: links[m], el: el });
+  /* ===== 分区标签页 ===== */
+  var ztabs = document.querySelectorAll(".ztab");
+  var panes = document.querySelectorAll(".pane");
+  var navLinks = document.querySelectorAll(".nav-links a");
+  var zoneEl = document.querySelector(".zone");
+
+  function openPane(name, doScroll) {
+    for (var a = 0; a < ztabs.length; a++) {
+      ztabs[a].classList.toggle("active", ztabs[a].getAttribute("data-pane") === name);
+    }
+    for (var b = 0; b < panes.length; b++) {
+      panes[b].classList.toggle("active", panes[b].getAttribute("data-pane") === name);
+    }
+    for (var c = 0; c < navLinks.length; c++) {
+      navLinks[c].classList.toggle("active", navLinks[c].getAttribute("href") === "#" + name);
+    }
+    if (doScroll && zoneEl) zoneEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function onScroll() {
-    var top = window.scrollY + 120;
-    var cur = null;
-    for (var n = 0; n < secs.length; n++) {
-      if (secs[n].el.offsetTop <= top) cur = secs[n].link;
-    }
-    for (var q = 0; q < links.length; q++) links[q].classList.remove("active");
-    if (cur) cur.classList.add("active");
-    var btn = document.getElementById("toTop");
-    if (window.scrollY > 600) btn.classList.add("show"); else btn.classList.remove("show");
+  for (var t = 0; t < ztabs.length; t++) {
+    ztabs[t].addEventListener("click", function () {
+      openPane(this.getAttribute("data-pane"), false);
+    });
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+
+  function bindPaneLink(link) {
+    link.addEventListener("click", function (e) {
+      var id = this.getAttribute("href").slice(1);
+      if (document.querySelector('.pane[data-pane="' + id + '"]')) {
+        e.preventDefault();
+        openPane(id, true);
+      }
+    });
+  }
+  for (var l = 0; l < navLinks.length; l++) bindPaneLink(navLinks[l]);
+
+  var zoneLinks = document.querySelectorAll(".zone-links a, .zone-foot a");
+  for (var zl = 0; zl < zoneLinks.length; zl++) bindPaneLink(zoneLinks[zl]);
+
+  /* 回到顶部 */
+  var toTopBtn = document.getElementById("toTop");
+  function toTopScroll() {
+    if (window.scrollY > 400) toTopBtn.classList.add("show"); else toTopBtn.classList.remove("show");
+  }
+  window.addEventListener("scroll", toTopScroll, { passive: true });
+  toTopScroll();
 
   document.getElementById("toTop").addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
