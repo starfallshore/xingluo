@@ -179,6 +179,20 @@
   .pane.active { display: block; }
   .pane .sec-head { margin-bottom: 22px; }
   @media (max-width: 720px) { .pane { padding: 18px 16px 20px; } }
+  .join-flow { display: grid; gap: 10px; }
+  .jstep {
+    display: flex; align-items: center; gap: 14px;
+    padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(19,30,35,.66);
+  }
+  .jnum {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12px; color: var(--green); letter-spacing: 1px;
+  }
+  .jtxt { font-size: 14.5px; color: var(--text); }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+  .shots:empty { display: none; }
+  .shots img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); }
   .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 720px) { .zone-grid { grid-template-columns: 1fr; } }
   .zone-item {
@@ -447,26 +461,15 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-num">01 / 进服</div>
-      <h2>三步进来，别跳过第二步</h2>
-      <p class="sec-desc">没登记也能进服，但在小镇里查不到你、分不到组、拿不到等级。</p>
+      <h2>两个服务器进服流程几乎一样</h2>
+      <p class="sec-desc">先进审核群发 3 连 + 关注截图，进主群，绑定 QQ。3 连和关注的图片在分区里，自行截图。</p>
     </div>
-    <div class="grid g3">
-      <div class="card">
-        <span class="step-n">01</span>
-        <h3><span class="dot" style="background:var(--green)"></span><span>加群</span></h3>
-        <p>加 QQ 群 <b>1134315672</b>，群公告里有最新地址、客户端版本和临时停机通知。</p>
-      </div>
-      <div class="card">
-        <span class="step-n">02</span>
-        <h3><span class="dot" style="background:var(--gold)"></span><span>登记游戏 ID</span></h3>
-        <p>群里 @机器人 发一句「登记 你的游戏ID 生电」，或在下面的登记台生成这句话。领域之后可以改。</p>
-      </div>
-      <div class="card">
-        <span class="step-n">03</span>
-        <h3><span class="dot" style="background:#7fb2d9"></span><span>进服</span></h3>
-        <p>客户端选 26.3（Fabric 0.20.1），添加服务器 <b>play.taohuawu.online</b> 就能连；樱梨那台填 <b>EririLily.cn</b>（官网 www.eririlily.cn 看开服状态）。</p>
-      </div>
+    <div class="join-flow">
+      <div class="jstep"><span class="jnum">01</span><span class="jtxt">进审核群，发 3 连 + 关注截图</span></div>
+      <div class="jstep"><span class="jnum">02</span><span class="jtxt">审核通过，进主群</span></div>
+      <div class="jstep"><span class="jnum">03</span><span class="jtxt">绑定 QQ，进服</span></div>
     </div>
+    <div class="shots" id="shots"><!-- 三连 / 关注 示例图，等图后插入 img --></div>
   </div>
 </div>
 
