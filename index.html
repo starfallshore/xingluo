@@ -66,10 +66,32 @@
   .hero::before {
     content: ""; position: absolute; inset: 0;
     background:
-      linear-gradient(90deg, rgba(5,11,14,.90) 0%, rgba(5,11,14,.70) 42%, rgba(5,11,14,.28) 78%, rgba(5,11,14,.12) 100%),
-      linear-gradient(180deg, rgba(6,12,15,.30) 0%, rgba(8,14,17,.62) 54%, rgba(9,15,18,.88) 82%, #0c1417 100%);
+      linear-gradient(180deg, rgba(9,15,18,.06) 0%, rgba(9,15,18,.14) 46%, rgba(10,16,19,.62) 84%, #0c1417 100%);
   }
   .hero .wrap { position: relative; z-index: 2; }
+  /* 首屏改成透亮配色：深色字直接压在明亮的方块画面上 */
+  .hero .kicker {
+    color: #0d5c34; border-color: rgba(13,92,52,.34);
+    background: rgba(255,255,255,.52); backdrop-filter: blur(6px);
+  }
+  .hero .kicker i { background: #16a05a; }
+  .hero h1 { color: #0f2a1d; text-shadow: 0 1px 0 rgba(255,255,255,.55), 0 8px 24px rgba(255,255,255,.35); }
+  .hero h1 span { color: #127a42; }
+  .hero .sub { color: #1e332a; text-shadow: 0 1px 0 rgba(255,255,255,.45); }
+  .hero .ip {
+    background: rgba(255,255,255,.58); border-color: rgba(255,255,255,.78);
+    color: #123024; backdrop-filter: blur(6px);
+  }
+  .hero .ip b { color: #8a6413; }
+  .hero .btn.ghost {
+    color: #143024; border-color: rgba(20,48,36,.32);
+    background: rgba(255,255,255,.42); backdrop-filter: blur(6px);
+  }
+  .hero .btn.ghost:hover { border-color: #127a42; color: #0d5c34; }
+  .hero .tag {
+    background: rgba(255,255,255,.50); border-color: rgba(255,255,255,.72);
+    color: #22362c; backdrop-filter: blur(6px);
+  }
   .hero::after {
     content: ""; position: absolute; inset: 0;
     background-image: linear-gradient(rgba(79,190,114,.045) 1px, transparent 1px),
@@ -122,38 +144,46 @@
   /* ===== 首屏 · 分区 ===== */
   .zone {
     margin-top: 30px; padding: 18px 18px 16px;
-    background: rgba(9,16,19,.58);
-    border: 1px solid rgba(120,180,150,.20);
+    background: rgba(255,255,255,.34);
+    border: 1px solid rgba(255,255,255,.62);
     border-radius: 16px;
-    backdrop-filter: blur(9px);
+    backdrop-filter: blur(12px) saturate(130%);
+    box-shadow: 0 10px 30px rgba(12,40,28,.10);
   }
   .zone-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 13px; }
-  .zone-head b { font-size: 15px; letter-spacing: 3px; color: var(--text); }
-  .zone-head span { font-size: 13px; color: var(--dim); }
+  .zone-head b { font-size: 15px; letter-spacing: 3px; color: #0f2a1d; }
+  .zone-head span { font-size: 13px; color: #2b4036; }
   .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 720px) { .zone-grid { grid-template-columns: 1fr; } }
   .zone-item {
-    background: rgba(19,30,35,.74); border: 1px solid var(--line);
+    background: rgba(255,255,255,.46); border: 1px solid rgba(20,48,36,.12);
     border-radius: 12px; padding: 14px 16px 15px;
   }
-  .zone-item.on { border-color: #2c4a36; }
-  .zone-item.off { opacity: .78; }
+  .zone-item.on { border-color: rgba(18,122,66,.42); }
+  .zone-item.off { opacity: .94; }
   .zone-item .row { display: flex; align-items: center; gap: 10px; }
-  .zone-item h3 { font-size: 16.5px; margin: 0; }
+  .zone-item h3 { font-size: 16.5px; margin: 0; color: #05170c; font-weight: 600; letter-spacing: .5px; }
+  .zone-item .ip2 { color: #10412a; }
+  .zone-item .meta { color: #33463c; }
+  .hero .badge.on { color: #0b6b32; border-color: rgba(18,122,66,.45); background: rgba(255,255,255,.5); }
+  .hero .badge.off { color: #7a5a12; border-color: rgba(160,120,30,.45); background: rgba(255,255,255,.5); }
+  .hero .zone-foot { color: #2b4036; }
+  .hero .zone-foot a { color: #0d6b39; border-bottom-color: rgba(13,107,57,.38); }
+  .hero .zone-foot a:hover { color: #0a5329; }
   .zone-foot {
     display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-    margin-top: 14px; padding-top: 13px; border-top: 1px dashed rgba(120,180,150,.16);
-    font-size: 13px; color: var(--dim);
+    margin-top: 14px; padding-top: 13px; border-top: 1px dashed rgba(20,48,36,.16);
+    font-size: 13px; color: #2b4036;
   }
-  .zone-foot a { color: #8fd3a8; text-decoration: none; border-bottom: 1px solid rgba(143,211,168,.35); }
+  .zone-foot a { color: #0d6b39; text-decoration: none; border-bottom: 1px solid rgba(143,211,168,.35); }
   .zone-foot a:hover { color: var(--green); }
   .zone-foot .tip { margin-left: auto; font-size: 12.5px; }
   .zone-item .ip2 {
     font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 14.5px; color: #cfe6d8; margin-top: 7px; word-break: break-all;
+    font-size: 14.5px; color: #10412a; margin-top: 7px; word-break: break-all;
   }
   .zone-item .ip2.dim { color: #6b8079; font-size: 13px; font-family: inherit; }
-  .zone-item .meta { font-size: 12.5px; color: var(--dim); margin-top: 5px; }
+  .zone-item .meta { font-size: 12.5px; color: #2b3d33; margin-top: 5px; }
   .zone-item .btn { padding: 8px 15px; font-size: 13px; margin-top: 11px; border-radius: 9px; }
 
   /* ===== 通用区块 ===== */
